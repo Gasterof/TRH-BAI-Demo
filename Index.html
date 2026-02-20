@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Banco BAI Cabo Verde | Pedido de Contacto</title>
+
+<meta http-equiv="Content-type" content="text/html; charset=UTF-8">
+
+<script src="https://www.google.com/recaptcha/api.js" async defer></script>
+
+<script>
+function timestamp() {
+    var response = document.getElementById("g-recaptcha-response");
+    if (!response || response.value.trim() === "") {
+        var elems = JSON.parse(document.getElementsByName("captcha_settings")[0].value);
+        elems["ts"] = JSON.stringify(new Date().getTime());
+        document.getElementsByName("captcha_settings")[0].value = JSON.stringify(elems);
+    }
+}
+setInterval(timestamp, 500);
+
+function validateForm(event) {
+    var phone = document.getElementById("phone").value;
+    var phonePattern = /^(\+238)?[259]\d{6}$/;
+
+    if (!phonePattern.test(phone.replace(/\s/g, ""))) {
+        document.getElementById("phoneError").innerText =
+        "Número inválido. Use formato Cabo Verde (+238XXXXXXXX ou XXXXXXXX).";
+        event.preventDefault();
+        return false;
+    }
+
+    // Insertar producto en description automáticamente
+    var producto = document.getElementById("producto").value;
+    document.getElementById("description").value =
+        "Produto de Interesse: " + producto;
+
+    document.querySelector("button").innerText = "Enviando...";
+}
+</script>
+
+<style>
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: linear-gradient(135deg, #002b5c, #001f42);
+}
+
+.container {
+    max-width: 520px;
+    margin: 60px auto;
+    background: #ffffff;
+    padding: 40px;
+    border-radius: 14px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+}
+
+h1 {
+    text-align: center;
+    color: #002b5c;
+    font-size: 24px;
+    margin-bottom: 30px;
+}
+
+label {
+    display: block;
+    margin-top: 18px;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+input, select {
+    width: 100%;
+    padding: 13px;
+    margin-top: 8px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+input:focus, select:focus {
+    border-color: #002b5c;
+    box-shadow: 0 0 0 3px rgba(0,43,92,0.15);
+    outline: none;
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    margin-top: 28px;
+    background: #002b5c;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #001f42;
+}
+
+.error {
+    font-size: 12px;
+    color: red;
+    margin-top: 5px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h1>Solicite o Seu Contacto</h1>
+
+<form action="https://webto.salesforce.com/servlet/servlet.WebToLead?encoding=UTF-8&orgId=00Dd100000AoUzs"
+method="POST" onsubmit="validateForm(event)">
+
+<!-- Hidden Salesforce Fields -->
+<input type="hidden" name="oid" value="00Dd100000AoUzs">
+<input type="hidden" name="retURL" value="https://www.bancobai.cv/">
+<input type="hidden" name="Campaign_ID" value="701d100000IvPc3AAF">
+<input type="hidden" name="captcha_settings"
+value='{"keyname":"Test","fallback":"true","orgId":"00Dd100000AoUzs","ts":""}'>
+
+<!-- Description oculto -->
+<textarea id="description" name="description" style="display:none;"></textarea>
+
+<label>Nome *</label>
+<input type="text" name="first_name" maxlength="40" required>
+
+<label>Apelido *</label>
+<input type="text" name="last_name" maxlength="80" required>
+
+<label>Email *</label>
+<input type="email" name="email" maxlength="80" required>
+
+<label>Telefone *</label>
+<input type="tel" id="phone" name="phone" maxlength="12" required>
+<div id="phoneError" class="error"></div>
+
+<label>Cidade</label>
+<input type="text" name="city" maxlength="40">
+
+<label>Ilha / Província</label>
+<input type="text" name="state" maxlength="20">
+
+<label>Produto de Interesse *</label>
+<select id="producto" required>
+    <option value="">Selecione...</option>
+    <option value="Conta à Ordem">Conta à Ordem</option>
+    <option value="Crédito Pessoal">Crédito Pessoal</option>
+    <option value="Cartões">Cartões</option>
+    <option value="Depósitos a Prazo">Depósitos a Prazo</option>
+</select>
+
+<div class="g-recaptcha" data-sitekey="Test"></div>
+
+<button type="submit">Enviar Pedido</button>
+
+</form>
+</div>
+
+</body>
+</html>
